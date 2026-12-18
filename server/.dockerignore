@@ -1,0 +1,7 @@
+node_modules
+dist
+history
+tls
+.env
+.env.*
+*.log

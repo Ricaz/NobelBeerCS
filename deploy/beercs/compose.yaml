@@ -1,0 +1,19 @@
+# Web app. Lives in /srv/beercs on the server; deploy/deploy.sh syncs the source to ./app.
+# Settings are in ./.env, certificates in ./tls, game history in ./history.
+services:
+  beercs:
+    build:
+      context: ./app
+      args:
+        VITE_WEBSOCKET_URI: ${VITE_WEBSOCKET_URI}
+    image: beercs
+    container_name: beercs
+    restart: unless-stopped
+    # Host networking: the CS server reaches it on 127.0.0.1, clients on PORT_HTTP
+    network_mode: host
+    env_file: .env
+    environment:
+      HISTORY_DIR: /data/history
+    volumes:
+      - ./tls:/app/tls:ro
+      - ./history:/data/history

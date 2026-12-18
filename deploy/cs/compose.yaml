@@ -1,0 +1,18 @@
+# CS 1.6 server with the Nobel plugin. Lives in /srv/cs on the server.
+# ./cstrike is the repo's cstrike/ dir (synced by deploy/deploy.sh), ./local holds
+# server-only files that override it (e.g. users.ini, server.cfg), settings are in ./.env.
+services:
+  hlds:
+    build: ./build
+    image: beercs-hlds
+    container_name: beercs-hlds
+    restart: unless-stopped
+    # Host networking for the game ports and so the plugin reaches the web app on 127.0.0.1
+    network_mode: host
+    # Lets you use the server console: deploy/deploy.sh console
+    stdin_open: true
+    tty: true
+    env_file: .env
+    volumes:
+      - ./cstrike:/nobel:ro
+      - ./local:/local:ro
